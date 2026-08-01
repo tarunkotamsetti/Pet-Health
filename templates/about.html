@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+
+{% block title %}About — Pet Health AI{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="container">
+        <h1><i class="bi bi-mortarboard-fill me-2"></i>About the Project</h1>
+        <p>AI-Powered Pet Health Monitoring and Disease Prediction System — A research project leveraging machine learning for veterinary healthcare.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <!-- Mission & Motivation -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-6 reveal">
+                <div class="about-card">
+                    <div class="card-icon green" style="background: rgba(46,125,50,0.12); color: var(--primary);">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p class="text-muted mb-0">
+                        To leverage artificial intelligence and machine learning techniques to assist veterinarians and pet owners in the early identification of diseases through symptom-based prediction models.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6 reveal">
+                <div class="about-card">
+                    <div class="card-icon blue" style="background: rgba(2,136,209,0.12); color: var(--secondary);">
+                        <i class="bi bi-lightbulb-fill"></i>
+                    </div>
+                    <h3>Research Motivation</h3>
+                    <p class="text-muted mb-0">
+                        Veterinary healthcare often suffers from delayed disease diagnosis due to limited accessibility to expert consultation. This system aims to provide an intelligent decision-support framework for preliminary disease screening.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agentic AI Architecture -->
+        <div class="text-center mb-4 reveal">
+            <span class="section-tag">Agentic AI</span>
+            <h2 class="section-title">Autonomous Agent Pipeline</h2>
+            <p class="section-desc">A multi-tool agent orchestrates the full clinical analysis workflow autonomously.</p>
+        </div>
+
+        <div class="row g-3 mb-5 reveal">
+            <div class="col-md-4">
+                <div class="about-card text-center">
+                    <div class="card-icon blue mx-auto" style="background:rgba(2,136,209,0.12);color:var(--secondary);"><i class="bi bi-chat-dots-fill"></i></div>
+                    <h5>SymptomAnalyzer</h5>
+                    <p class="small text-muted mb-0">Extracts clinical symptoms from natural language input.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="about-card text-center">
+                    <div class="card-icon green mx-auto" style="background:rgba(46,125,50,0.12);color:var(--primary);"><i class="bi bi-heart-pulse-fill"></i></div>
+                    <h5>VitalSignsMonitor</h5>
+                    <p class="small text-muted mb-0">Assesses body temperature, heart rate, and risk level.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="about-card text-center">
+                    <div class="card-icon amber mx-auto" style="background:rgba(255,179,0,0.12);color:#F57F17;"><i class="bi bi-cpu-fill"></i></div>
+                    <h5>MLPredictor</h5>
+                    <p class="small text-muted mb-0">Runs XGBoost model for disease classification with confidence scores.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="about-card text-center">
+                    <div class="card-icon" style="background:rgba(229,57,53,0.12);color:#E53935;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;"><i class="bi bi-capsule"></i></div>
+                    <h5>TreatmentAdvisor</h5>
+                    <p class="small text-muted mb-0">Generates disease-specific treatment, medication, and prevention recommendations.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="about-card text-center">
+                    <div class="card-icon purple mx-auto" style="background:rgba(103,58,183,0.12);color:#5E35B1;"><i class="bi bi-file-earmark-medical-fill"></i></div>
+                    <h5>ReportGenerator</h5>
+                    <p class="small text-muted mb-0">Compiles a structured clinical decision-support report with recommended actions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supported Diseases -->
+        <div class="text-center mb-4 reveal">
+            <span class="section-tag">Disease Coverage</span>
+            <h2 class="section-title">Supported Diseases</h2>
+            <p class="section-desc">Our XGBoost model classifies across 10 clinically significant animal diseases.</p>
+        </div>
+
+        <div class="text-center mb-5 reveal">
+            <span class="disease-chip"><i class="bi bi-virus"></i> Bovine Respiratory Disease</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Bovine Tuberculosis</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Canine Distemper</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Canine Parvovirus</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Caprine Arthritis Encephalitis</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Equine Infectious Anemia</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Equine Influenza</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Kennel Cough</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Scrapie</span>
+            <span class="disease-chip"><i class="bi bi-virus"></i> Swine Influenza</span>
+        </div>
+
+        <!-- ML Details -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-7 reveal-left">
+                <div class="about-card">
+                    <h3><i class="bi bi-cpu me-2 text-success"></i>Machine Learning Details</h3>
+                    <p><strong>Algorithm:</strong> XGBoost Classifier</p>
+                    <h5 class="mt-4 mb-3">Data Processing Pipeline</h5>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="why-item mb-0">
+                                <div class="why-check" style="width:36px;height:36px;min-width:36px;font-size:0.9rem;"><i class="bi bi-1-circle-fill"></i></div>
+                                <div><strong>Feature Encoding</strong><p class="mb-0 small text-muted">Categorical symptom &amp; demographic encoding</p></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="why-item mb-0">
+                                <div class="why-check" style="width:36px;height:36px;min-width:36px;font-size:0.9rem;"><i class="bi bi-2-circle-fill"></i></div>
+                                <div><strong>Data Preprocessing</strong><p class="mb-0 small text-muted">Normalization &amp; missing value handling</p></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="why-item mb-0">
+                                <div class="why-check" style="width:36px;height:36px;min-width:36px;font-size:0.9rem;"><i class="bi bi-3-circle-fill"></i></div>
+                                <div><strong>Cross Validation</strong><p class="mb-0 small text-muted">K-fold validation for generalization</p></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="why-item mb-0">
+                                <div class="why-check" style="width:36px;height:36px;min-width:36px;font-size:0.9rem;"><i class="bi bi-4-circle-fill"></i></div>
+                                <div><strong>Feature Importance</strong><p class="mb-0 small text-muted">Symptom &amp; vital sign impact analysis</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 reveal-right">
+                <div class="about-card h-100">
+                    <h3><i class="bi bi-bar-chart-fill me-2 text-primary"></i>Model Performance</h3>
+                    <div class="row g-3 mt-2">
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value">99.7%</div>
+                                <div class="text-muted small fw-bold">Accuracy</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-card">
+                                <div class="metric-value">99.7%</div>
+                                <div class="text-muted small fw-bold">Macro F1</div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="metric-card">
+                                <div class="metric-value" style="font-size:1.5rem;">Clinically Similar</div>
+                                <div class="text-muted small">Minor misclassifications only among clinically similar diseases</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Limitations & Future -->
+        <div class="text-center mb-4 reveal">
+            <span class="section-tag">Research Outlook</span>
+            <h2 class="section-title">Limitations and Future Scope</h2>
+        </div>
+
+        <div class="row g-4 reveal">
+            <div class="col-md-6">
+                <div class="limitation-box h-100">
+                    <h4><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Limitations</h4>
+                    <ul class="mb-0 text-muted">
+                        <li>Dependence on symptom quality and completeness of user input.</li>
+                        <li>Synthetic augmentation used due to limited real-world veterinary datasets.</li>
+                        <li>Not a substitute for professional veterinary diagnosis.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="future-box h-100">
+                    <h4><i class="bi bi-rocket-takeoff-fill text-primary me-2"></i>Future Scope</h4>
+                    <ul class="mb-0 text-muted">
+                        <li>Integration with IoT wearable sensors for continuous monitoring.</li>
+                        <li>Real-time health tracking and alert notifications.</li>
+                        <li>Expansion to additional diseases and animal species.</li>
+                        <li>Explainable AI integration using SHAP values.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 reveal">
+            <a href="{{ url_for('prediction') }}" class="btn-hero-primary">
+                <i class="bi bi-clipboard2-pulse"></i> Try the Prediction System
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

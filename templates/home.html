@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+
+{% block title %}Home — Pet Health AI{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-secondary"></div>
+    <div class="hero-overlay-pattern"></div>
+
+    <i class="bi bi-heart-fill paw-float"></i>
+    <i class="bi bi-heart-fill paw-float"></i>
+    <i class="bi bi-heart-fill paw-float"></i>
+    <i class="bi bi-heart-fill paw-float"></i>
+    <i class="bi bi-heart-fill paw-float"></i>
+
+    <div class="container hero-content">
+        <div class="hero-badge">
+            <i class="bi bi-robot"></i>
+            Agentic AI + Machine Learning
+        </div>
+
+        <h1>AI-Powered Pet Health Monitoring and Disease Prediction System</h1>
+
+        <p class="hero-subtitle">
+            Early Detection and Intelligent Disease Prediction for Improved Animal Healthcare
+        </p>
+
+        <div class="hero-cta-group">
+            <a href="{{ url_for('prediction') }}" class="btn-hero-primary">
+                <i class="bi bi-clipboard2-pulse"></i>
+                Predict Disease Now
+            </a>
+            <a href="{{ url_for('about') }}" class="btn-hero-outline">
+                <i class="bi bi-play-circle"></i>
+                Learn More
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="stat-value" data-count="99.7" data-suffix="%">0%</div>
+                <div class="stat-label">Model Accuracy</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-value" data-count="10">0</div>
+                <div class="stat-label">Diseases Supported</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-value" data-count="5000">0</div>
+                <div class="stat-label">Training Records</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-value">XGBoost</div>
+                <div class="stat-label">ML Algorithm</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-wave">
+        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="#F5F7FA"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section" id="features">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Core Features</span>
+            <h2 class="section-title">Intelligent Healthcare for Every Pet</h2>
+            <p class="section-desc">
+                Our research-driven platform combines veterinary expertise with cutting-edge machine learning for smarter animal care.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="feature-card">
+                    <div class="feature-icon green"><i class="bi bi-cpu-fill"></i></div>
+                    <h4>Disease Prediction using AI</h4>
+                    <p>XGBoost classifier trained on clinical data delivers highly accurate disease predictions from symptom patterns.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="feature-card">
+                    <div class="feature-icon blue"><i class="bi bi-chat-left-text-fill"></i></div>
+                    <h4>Symptom-Based Analysis</h4>
+                    <p>Describe symptoms in natural language — our NLP engine detects and maps them to clinical features automatically.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="feature-card">
+                    <div class="feature-icon amber"><i class="bi bi-activity"></i></div>
+                    <h4>Real-Time Health Monitoring</h4>
+                    <p>Integrate vital signs like body temperature and heart rate for comprehensive health assessment in seconds.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="feature-card">
+                    <div class="feature-icon teal"><i class="bi bi-hospital-fill"></i></div>
+                    <h4>Decision Support for Veterinarians</h4>
+                    <p>Top-3 disease predictions with confidence scores help vets prioritize diagnoses and treatment plans.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="feature-card">
+                    <div class="feature-icon purple"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h4>Research-Driven ML Framework</h4>
+                    <p>Built on rigorous cross-validation, feature encoding, and importance analysis for reliable research outcomes.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="feature-card">
+                    <div class="feature-icon purple"><i class="bi bi-robot"></i></div>
+                    <h4>Agentic AI Pipeline</h4>
+                    <p>Autonomous multi-step agent analyzes symptoms, predicts disease, assesses risk, and recommends treatment automatically.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 reveal">
+                <div class="feature-card">
+                    <div class="feature-icon green"><i class="bi bi-shield-check"></i></div>
+                    <h4>Multi-Species Coverage</h4>
+                    <p>Supports diseases across dogs, cats, cattle, horses, goats, sheep, and swine — one platform for all.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pet Gallery Strip -->
+<section class="section pt-0">
+    <div class="container reveal">
+        <div class="section-header">
+            <span class="section-tag">Our Companions</span>
+            <h2 class="section-title">Caring for Animals We Love</h2>
+        </div>
+        <div class="pet-gallery">
+            <div class="pet-gallery-item">
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80" alt="Happy dog" loading="lazy">
+                <div class="overlay"><i class="bi bi-heart-fill me-1"></i> Canine Care</div>
+            </div>
+            <div class="pet-gallery-item">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&q=80" alt="Cat" loading="lazy">
+                <div class="overlay"><i class="bi bi-heart-fill me-1"></i> Feline Health</div>
+            </div>
+            <div class="pet-gallery-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKyPVWNJiqy_JHdXkrjfBxi_oJ70ZS-WkJ0A&s" alt="Horse" loading="lazy">
+                <div class="overlay"><i class="bi bi-heart-fill me-1"></i> Equine Wellness</div>
+            </div>
+            <div class="pet-gallery-item">
+                <img src="https://images.unsplash.com/photo-1560114928-40f1f1eb26a0?w=400&q=80" alt="Farm animals" loading="lazy">
+                <div class="overlay"><i class="bi bi-heart-fill me-1"></i> Livestock Care</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="section why-section" id="why">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 reveal-left">
+                <span class="section-tag">Why Choose Us</span>
+                <h2 class="section-title text-start">Trusted AI for Veterinary Excellence</h2>
+                <p class="text-muted mb-4">A research-grade system built for veterinarians, pet owners, and academic demonstrations.</p>
+
+                <div class="why-item">
+                    <div class="why-check"><i class="bi bi-check-lg"></i></div>
+                    <div>
+                        <strong>High Predictive Performance</strong>
+                        <p class="mb-0 text-muted small">99.7% accuracy with robust cross-validation across 10 disease classes.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-check"><i class="bi bi-check-lg"></i></div>
+                    <div>
+                        <strong>Fast &amp; Reliable Predictions</strong>
+                        <p class="mb-0 text-muted small">Instant inference powered by optimized XGBoost — results in under a second.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-check"><i class="bi bi-check-lg"></i></div>
+                    <div>
+                        <strong>User-Friendly Interface</strong>
+                        <p class="mb-0 text-muted small">Beautiful, intuitive design for both clinical professionals and pet owners.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-check"><i class="bi bi-check-lg"></i></div>
+                    <div>
+                        <strong>Multiple Animal Diseases</strong>
+                        <p class="mb-0 text-muted small">From Kennel Cough to Bovine Tuberculosis — comprehensive disease coverage.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 reveal-right">
+                <div class="why-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Veterinarian examining a pet" loading="lazy">
+                    <div class="why-image-badge">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                        Veterinary AI Research
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="section pt-0">
+    <div class="container reveal">
+        <div class="cta-banner">
+            <div class="cta-content">
+                <h3><i class="bi bi-lightning-charge-fill me-2"></i>Ready to Predict Your Pet's Health?</h3>
+                <p class="mb-4 opacity-90">Enter symptoms and vital signs to get instant AI-powered disease predictions with confidence scores.</p>
+                <a href="{{ url_for('prediction') }}" class="btn-hero-primary">
+                    <i class="bi bi-clipboard2-pulse"></i>
+                    Start Prediction Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

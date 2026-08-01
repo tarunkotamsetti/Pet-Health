@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block title %}Disease Prediction — Pet Health AI{% endblock %}
+
+{% block content %}
+
+<!-- Loader Overlay -->
+<div class="loader-overlay" id="loaderOverlay">
+    <div class="paw-loader">
+        <span><i class="bi bi-heart-fill"></i></span>
+        <span><i class="bi bi-heart-fill"></i></span>
+        <span><i class="bi bi-heart-fill"></i></span>
+        <span><i class="bi bi-heart-fill"></i></span>
+    </div>
+    <div class="loader-text" id="loaderText">Agent analyzing symptoms…</div>
+    <div class="agent-loader-steps" id="agentLoaderSteps">
+        <span class="agent-step-dot active"></span>
+        <span class="agent-step-dot"></span>
+        <span class="agent-step-dot"></span>
+        <span class="agent-step-dot"></span>
+        <span class="agent-step-dot"></span>
+    </div>
+</div>
+
+<!-- Page Hero -->
+<section class="prediction-hero">
+    <div class="container">
+        <div class="agent-badge-hero">
+            <i class="bi bi-robot"></i> Agentic AI Powered
+        </div>
+        <h1><i class="bi bi-clipboard2-pulse-fill me-2"></i>Disease Prediction</h1>
+        <p>Our autonomous AI agent analyzes symptoms, predicts disease, and recommends treatment — all in one intelligent pipeline.</p>
+    </div>
+</section>
+
+<section class="section pt-0 pb-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                {% if error %}
+                <div class="alert alert-custom alert-danger mb-0" style="margin-top:-20px; position:relative; z-index:3;">
+                    <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                    <div>
+                        <strong>Agent Error</strong><br>
+                        {{ error }}
+                        <br><small class="text-muted">Try mentioning symptoms like: fever, coughing, vomiting, diarrhea, lethargy, nasal discharge.</small>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Prediction Form -->
+                <div class="prediction-form-card reveal" id="predictionFormCard">
+                    <form method="POST" id="predictionForm" novalidate>
+
+                        <div class="form-section-title">
+                            <i class="bi bi-chat-left-text-fill"></i> Symptom Description
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Describe symptoms in natural language</label>
+                            <textarea
+                                class="form-control symptom-textarea"
+                                name="symptoms"
+                                id="symptomsInput"
+                                rows="5"
+                                placeholder="Example: My pet has fever, coughing, nasal discharge and loss of appetite for 5 days."
+                                required>{{ request.form.symptoms if request.form else '' }}</textarea>
+                            <small class="text-muted"><i class="bi bi-info-circle"></i> The AI agent will extract and analyze symptoms automatically.</small>
+                        </div>
+
+                        <div class="form-section-title">
+                            <i class="bi bi-person-fill"></i> Pet Demographics
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Age (years)</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-calendar3"></i>
+                                    <input type="number" class="form-control" name="age" min="0" max="30"
+                                           placeholder="e.g. 5" value="{{ request.form.age if request.form else '5' }}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Gender</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-gender-ambiguous"></i>
+                                    <select class="form-select" name="gender">
+                                        <option {% if request.form and request.form.gender == 'Male' %}selected{% endif %}>Male</option>
+                                        <option {% if request.form and request.form.gender == 'Female' %}selected{% endif %}>Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Weight (kg)</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-speedometer2"></i>
+                                    <input type="number" step="0.1" class="form-control" name="weight" min="0.1"
+                                           placeholder="e.g. 25" value="{{ request.form.weight if request.form else '25' }}" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">
+                            <i class="bi bi-heart-pulse-fill"></i> Vital Signs &amp; Duration
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">Symptom Duration</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-clock-history"></i>
+                                    <select class="form-select" name="duration">
+                                        <option>1-3 days</option>
+                                        <option>4-7 days</option>
+                                        <option>8-14 days</option>
+                                        <option>&gt;14 days</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Body Temperature (&deg;C)</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-thermometer-half"></i>
+                                    <input type="number" step="0.1" class="form-control" name="body_temp"
+                                           min="35" max="42" placeholder="e.g. 38.5"
+                                           value="{{ request.form.body_temp if request.form else '38.5' }}" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Heart Rate (bpm)</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-activity"></i>
+                                    <input type="number" class="form-control" name="heart_rate" min="30" max="200"
+                                           placeholder="e.g. 90" value="{{ request.form.heart_rate if request.form else '90' }}" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-predict">
+                            <i class="bi bi-robot"></i>
+                            Run Agentic AI Prediction
+                        </button>
+                    </form>
+                </div>
+
+                {% if prediction %}
+
+                <!-- Agent Reasoning Timeline -->
+                {% if agent_steps %}
+                <div class="agent-timeline-card reveal" id="agentResults">
+                    <div class="agent-timeline-header">
+                        <div class="agent-avatar"><i class="bi bi-robot"></i></div>
+                        <div>
+                            <h4 class="mb-0">Agent Reasoning Pipeline</h4>
+                            <small class="text-muted">PetHealthAI Agent — autonomous multi-step analysis</small>
+                        </div>
+                    </div>
+                    <div class="agent-timeline">
+                        {% for step in agent_steps %}
+                        <div class="agent-timeline-item status-{{ step.status }}">
+                            <div class="timeline-dot">
+                                {% if step.status == 'success' %}<i class="bi bi-check-lg"></i>
+                                {% elif step.status == 'error' %}<i class="bi bi-x-lg"></i>
+                                {% elif step.status == 'running' %}<i class="bi bi-arrow-repeat"></i>
+                                {% else %}<i class="bi bi-circle-fill"></i>{% endif %}
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-tool">{{ step.tool }}</div>
+                                <div class="timeline-message">{{ step.message }}</div>
+                                {% if step.detail %}<div class="timeline-detail">{{ step.detail }}</div>{% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% if agent_summary %}
+                    <div class="agent-summary-box">
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <span>{{ agent_summary }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- Prediction Result -->
+                <div class="result-card reveal">
+                    <div class="result-disease">
+                        <div class="disease-icon"><i class="bi bi-shield-fill-check"></i></div>
+                        <h3>Predicted Disease</h3>
+                        <div class="disease-name">{{ prediction }}</div>
+                        {% if confidence %}
+                        <div class="confidence-badge">
+                            <i class="bi bi-graph-up-arrow"></i> {{ confidence }}% Confidence
+                        </div>
+                        {% endif %}
+                        {% if risk_level %}
+                        <div class="risk-badge risk-{{ risk_level|lower }}">
+                            <i class="bi bi-exclamation-diamond-fill"></i> Risk: {{ risk_level }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if recommended_action %}
+                    <div class="action-alert action-{{ treatment.combined_urgency|lower if treatment else 'medium' }}">
+                        <i class="bi bi-bell-fill"></i>
+                        <strong>Agent Recommendation:</strong> {{ recommended_action }}
+                    </div>
+                    {% endif %}
+
+                    {% if symptoms %}
+                    <div class="text-center mb-3">
+                        <h5 class="text-muted"><i class="bi bi-list-check me-1"></i> Detected Symptoms</h5>
+                    </div>
+                    <div class="symptom-tags">
+                        {% for symptom in symptoms %}
+                        <span class="symptom-tag"><i class="bi bi-dot"></i> {{ symptom }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% if top_predictions %}
+                    <h5 class="text-center mb-4"><i class="bi bi-bar-chart-fill me-1"></i> Top 3 Predictions</h5>
+                    {% for pred in top_predictions %}
+                    <div class="prediction-bar-item">
+                        <div class="prediction-bar-header">
+                            <span>
+                                {% if loop.index == 1 %}<i class="bi bi-trophy-fill text-warning"></i>{% endif %}
+                                {{ pred.disease }}
+                            </span>
+                            <span class="prob">{{ pred.probability }}%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar rank-{{ loop.index }}"
+                                 role="progressbar"
+                                 data-width="{{ pred.probability }}"
+                                 aria-valuenow="{{ pred.probability }}"
+                                 aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Treatment Recommendations -->
+                {% if treatment %}
+                <div class="treatment-card reveal">
+                    <div class="treatment-header">
+                        <div class="treatment-icon"><i class="bi bi-capsule"></i></div>
+                        <div>
+                            <h4 class="mb-0">Treatment Recommendations</h4>
+                            <small class="text-muted">
+                                <i class="bi bi-robot"></i> Generated by TreatmentAdvisor Agent
+                                &nbsp;|&nbsp; Species: {{ treatment.species }}
+                                &nbsp;|&nbsp; Urgency:
+                                <span class="urgency-tag urgency-{{ treatment.combined_urgency|lower }}">{{ treatment.combined_urgency }}</span>
+                            </small>
+                        </div>
+                    </div>
+
+                    <p class="treatment-summary">{{ treatment.summary }}</p>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="treatment-section">
+                                <h5><i class="bi bi-heart-pulse text-danger"></i> Immediate Care</h5>
+                                <ul class="treatment-list">
+                                    {% for item in treatment.immediate_care %}
+                                    <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="treatment-section">
+                                <h5><i class="bi bi-hospital text-primary"></i> Treatment Plan</h5>
+                                <ul class="treatment-list">
+                                    {% for item in treatment.treatment %}
+                                    <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="treatment-section">
+                                <h5><i class="bi bi-capsule-pill text-success"></i> Medications</h5>
+                                <ul class="treatment-list">
+                                    {% for item in treatment.medications %}
+                                    <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="treatment-section">
+                                <h5><i class="bi bi-shield-check text-warning"></i> Prevention</h5>
+                                <ul class="treatment-list">
+                                    {% for item in treatment.prevention %}
+                                    <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="follow-up-box">
+                        <i class="bi bi-calendar-check-fill"></i>
+                        <strong>Follow-up:</strong> {{ treatment.follow_up }}
+                    </div>
+
+                    <div class="treatment-disclaimer">
+                        <i class="bi bi-info-circle-fill"></i>
+                        Treatment recommendations are for research and decision-support purposes only.
+                        Always consult a licensed veterinarian before administering any treatment.
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Try Another Prediction -->
+                <div class="text-center mt-4 mb-2 reveal">
+                    <button type="button" class="btn-try-another" id="tryAnotherBtn">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Try Another Prediction
+                    </button>
+                </div>
+
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const results = document.getElementById('agentResults');
+        if (results) results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+{% endblock %}
